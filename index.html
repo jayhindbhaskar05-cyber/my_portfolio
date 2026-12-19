@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayhind Bhashkar | Creative ITI COPA Portfolio</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #070b19;
+      --card-bg: rgba(17, 25, 48, 0.72);
+      --accent-1: #38bdf8;
+      --accent-2: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(129, 140, 248, 0.14), transparent 35%);
+    }
+
+    /* Glass Navbar */
+    .navbar {
+      background: rgba(7, 11, 25, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.4rem;
+    }
+
+    .nav-link {
+      color: #cbd5e1 !important;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-1) !important;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 70px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    /* Floating Avatar */
+    .avatar-ring {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #ec4899);
+      margin: 0 auto;
+      box-shadow: 0 0 45px rgba(56, 189, 248, 0.25);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #070b19;
+    }
+
+    .avatar-initials {
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Buttons */
+    .btn-glow {
+      background: linear-gradient(90deg, #0ea5e9, #6366f1);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.35);
+      transition: 0.3s ease;
+    }
+
+    .btn-glow:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 28px;
+      transition: all 0.35s ease;
+      height: 100%;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Section Heading */
+    .section-tag {
+      color: var(--accent-1);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+    }
+
+    .section-heading {
+      font-weight: 800;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    /* Skill Bars */
+    .skill-item {
+      margin-bottom: 18px;
+    }
+
+    .progress {
+      height: 10px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border-radius: 50px;
+    }
+
+    /* Contact Icon */
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .form-control-dark {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .form-control-dark:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #38bdf8;
+      color: #fff;
+      box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+    }
+
+    .form-control-dark::placeholder {
+      color: #64748b;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 11, 25, 0.9);
+      color: #94a3b8;
+    }
+    .jkb{
+      border-radius: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Jayhind<span class="gradient-text">.dev</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-3 text-center py-2 py-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <div class="status-pill">
+            <span class="dot"></span> Available for Opportunities
+          </div>
+          <h1 class="display-4 fw-bold mb-3">
+            Hi, I'm <br><span class="gradient-text">Jayhind Bhashkar</span>
+          </h1>
+          <h4 class="text-light opacity-75 fw-normal mb-4">
+            ITI COPA Trade Professional | Computer Operator &amp; Web Enthusiast
+          </h4>
+          <p class="text-secondary fs-6 mb-4 mx-auto mx-lg-0" style="max-width: 560px;">
+            12th Pass (PCB) aur ITI COPA trained professional. Computer Operations, MS Office, Data Entry, aur Responsive Web Designing (HTML, CSS, Bootstrap) mein mazboot pakad.
+          </p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="#contact" class="btn btn-glow">
+              <i class="bi bi-send-fill me-2"></i>Hire / Contact Me
+            </a>
+            <a href="tel:8542861591" class="btn btn-glass">
+              <i class="bi bi-telephone-fill me-2"></i>+91 8542861591
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5 text-center">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+             
+              <img src="./i2.jpg" alt="stylesheet" width="220px" height="220px" class="jkb">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Quick Highlights -->
+  <section id="about" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="section-tag">Introduction</span>
+        <h2 class="section-heading">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-8">
+          <div class="glass-card d-flex flex-column justify-content-center">
+            <h4 class="fw-bold mb-3">Dedicated Computer Operator &amp; Programming Assistant</h4>
+            <p class="text-secondary fs-5 mb-0">
+              Mera naam <strong>Jayhind Bhashkar</strong> hai. Maine Science stream (Physics, Chemistry, Biology, Hindi, English) se <strong>12th pass</strong> kiya hai aur <strong>ITI COPA</strong> trade se technical qualification complete ki hai. Main fast learner hoon aur office automation, data handling aur modern web pages design karne ka kaam poore dedication ke saath karta hoon.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="glass-card text-center d-flex flex-column justify-content-center gap-3">
+            <div>
+              <h2 class="fw-bold gradient-text mb-0">ITI COPA</h2>
+              <small class="text-secondary">Technical Trade</small>
+            </div>
+            <hr class="border-secondary opacity-25 my-1">
+            <div>
+              <h2 class="fw-bold gradient-text mb-0">12th PCB</h2>
+              <small class="text-secondary">Academic Qualification</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="section-tag">Qualifications</span>
+        <h2 class="section-heading">My <span class="gradient-text">Education</span></h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6">
+          <div class="glass-card">
+            <div class="icon-box">
+              <i class="bi bi-laptop"></i>
+            </div>
+            <span class="badge bg-primary bg-opacity-25 text-info mb-2 px-3 py-2 rounded-pill">Technical Education</span>
+            <h4 class="fw-bold mt-2">ITI — COPA Trade</h4>
+            <p class="text-secondary mb-3">Computer Operator and Programming Assistant</p>
+            <ul class="text-secondary ps-3 mb-0">
+              <li>Computer Hardware, Software &amp; Windows OS</li>
+              <li>MS Office (Word, Excel, PowerPoint)</li>
+              <li>HTML5, CSS3, Bootstrap &amp; Basic JavaScript</li>
+              <li>Internet, Email &amp; Database Management</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="glass-card">
+            <div class="icon-box">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <span class="badge bg-info bg-opacity-25 text-info mb-2 px-3 py-2 rounded-pill">Higher Secondary</span>
+            <h4 class="fw-bold mt-2">12th Pass (Intermediate)</h4>
+            <p class="text-secondary mb-3">Science Stream (PCB)</p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <span class="badge border border-secondary text-light px-3 py-2 rounded-pill">Physics</span>
+              <span class="badge border border-secondary text-light px-3 py-2 rounded-pill">Chemistry</span>
+              <span class="badge border border-secondary text-light px-3 py-2 rounded-pill">Biology</span>
+              <span class="badge border border-secondary text-light px-3 py-2 rounded-pill">Hindi</span>
+              <span class="badge border border-secondary text-light px-3 py-2 rounded-pill">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="section-tag">Abilities</span>
+        <h2 class="section-heading">Technical <span class="gradient-text">Skills</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="glass-card">
+            <h5 class="fw-bold mb-4"><i class="bi bi-code-slash text-info me-2"></i>Web Designing</h5>
+
+            <div class="skill-item">
+              <div class="d-flex justify-content-between mb-1">
+                <span>HTML5</span><span class="text-info">90%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="d-flex justify-content-between mb-1">
+                <span>CSS3</span><span class="text-info">85%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+
+            <div class="skill-item mb-0">
+              <div class="d-flex justify-content-between mb-1">
+                <span>Bootstrap 5</span><span class="text-info">80%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width: 80%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="glass-card">
+            <h5 class="fw-bold mb-4"><i class="bi bi-pc-display text-info me-2"></i>Office &amp; Computer Skills</h5>
+
+            <div class="skill-item">
+              <div class="d-flex justify-content-between mb-1">
+                <span>MS Word &amp; PowerPoint</span><span class="text-info">90%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width: 90%"></div></div>
+            </div>
+
+            <div class="skill-item">
+              <div class="d-flex justify-content-between mb-1">
+                <span>MS Excel &amp; Data Entry</span><span class="text-info">85%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+
+            <div class="skill-item mb-0">
+              <div class="d-flex justify-content-between mb-1">
+                <span>Hindi &amp; English Typing / Internet</span><span class="text-info">85%</span>
+              </div>
+              <div class="progress"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-heading">Contact <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <div class="glass-card d-flex align-items-center gap-3">
+            <div class="icon-box mb-0 flex-shrink-0">
+              <i class="bi bi-telephone-fill"></i>
+            </div>
+            <div>
+              <small class="text-secondary d-block">Phone Number</small>
+              <a href="tel:8542861591" class="text-white text-decoration-none fw-bold fs-5">+91 8542861591</a>
+            </div>
+          </div>
+
+          <div class="glass-card d-flex align-items-center gap-3">
+            <div class="icon-box mb-0 flex-shrink-0">
+              <i class="bi bi-envelope-fill"></i>
+            </div>
+            <div class="text-break">
+              <small class="text-secondary d-block">Email Address</small>
+              <a href="mailto:jayhindbhaskar05@gmail.com" class="text-white text-decoration-none fw-bold">jayhindbhaskar05@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="glass-card">
+            <h5 class="fw-bold mb-3">Send a Quick Message</h5>
+            <form action="mailto:jayhindbhaskar05@gmail.com" method="post" enctype="text/plain">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <input type="text" class="form-control form-control-dark" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="email" class="form-control form-control-dark" placeholder="Your Email" required>
+                </div>
+                <div class="col-12">
+                  <textarea class="form-control form-control-dark" rows="4" placeholder="Write your message..." required></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-glow w-100">
+                    <i class="bi bi-paperplane-fill me-2"></i>Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center mt-4">
+    <div class="container">
+      <p class="mb-0">&copy; 2026 <span class="text-white fw-semibold">Jayhind Bhashkar</span> | Designed with HTML, CSS &amp; Bootstrap 5</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
